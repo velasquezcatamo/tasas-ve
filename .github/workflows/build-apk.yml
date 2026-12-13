@@ -3,6 +3,7 @@ name: Build Tasas VE APK
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
@@ -45,3 +46,25 @@ jobs:
           name: TasasVE-APK
           path: dist/*.apk
           retention-days: 30
+
+  release:
+    name: Publish APK to GitHub Releases
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download APK artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: TasasVE-APK
+          path: dist
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Tasas VE ${{ github.ref_name }}
+          generate_release_notes: true
+          files: dist/TasasVE-release.apk
