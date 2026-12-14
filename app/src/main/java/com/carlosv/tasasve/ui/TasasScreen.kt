@@ -158,12 +158,12 @@ fun TasasScreen(
 
                     SectionLabel(text = "Tasas del día")
 
-                    // Row 1: Dólar BCV + Dólar Paralelo
+                    // Tasas principales: una tarjeta por moneda
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         RateCard(
                             modifier = Modifier
@@ -197,7 +197,7 @@ fun TasasScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight(),
-                            title = "USD Paralelo",
+                            title = "Dólar Paralelo",
                             badgeText = spreadBadge,
                             badgeContainer = MaterialTheme.colorScheme.primaryContainer,
                             badgeContent = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -211,25 +211,32 @@ fun TasasScreen(
                                 val raw = snapshot.usdParalelo?.let {
                                     CurrencyCalculator.formatAmountVe(it, 2)
                                 }
-                                if (raw != null) copyWithToast("USD Paralelo", raw)
+                                if (raw != null) copyWithToast("Dólar Paralelo", raw)
+                            }
+                        )
+
+                        RateCard(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight(),
+                            title = "Euro BCV",
+                            badgeText = "Oficial",
+                            badgeContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                            badgeContent = MaterialTheme.colorScheme.onTertiaryContainer,
+                            accentColor = MaterialTheme.colorScheme.tertiary,
+                            rate = snapshot.eurBcv,
+                            subtitle = ExchangeRateParser.formatTimestamp(snapshot.bcvUpdatedAt)
+                                ?: "Banco Central",
+                            isSelected = state.selectedRateType == RateType.EUR_BCV,
+                            onSelect = { viewModel.selectRateType(RateType.EUR_BCV) },
+                            onCopy = {
+                                val raw = snapshot.eurBcv?.let {
+                                    CurrencyCalculator.formatAmountVe(it, 2)
+                                }
+                                if (raw != null) copyWithToast("Euro BCV", raw)
                             }
                         )
                     }
-
-                    // Row 2: Euro BCV (full width)
-                    EuroRateCard(
-                        rateBcv = snapshot.eurBcv,
-                        rateParalelo = snapshot.eurParalelo,
-                        updatedAt = ExchangeRateParser.formatTimestamp(snapshot.bcvUpdatedAt),
-                        isSelected = state.selectedRateType == RateType.EUR_BCV,
-                        onSelect = { viewModel.selectRateType(RateType.EUR_BCV) },
-                        onCopy = {
-                            val raw = snapshot.eurBcv?.let {
-                                CurrencyCalculator.formatAmountVe(it, 2)
-                            }
-                            if (raw != null) copyWithToast("Euro BCV", raw)
-                        }
-                    )
 
                     Spacer(modifier = Modifier.height(2.dp))
                     SectionLabel(text = "Calculadora en Bolívares")
@@ -471,7 +478,7 @@ private fun RateCard(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(14.dp),
+                .padding(10.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
@@ -497,7 +504,9 @@ private fun RateCard(
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = badgeContent,
-                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 3.dp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
@@ -506,7 +515,7 @@ private fun RateCard(
 
             Text(
                 text = if (isEnabled) "Bs. ${CurrencyCalculator.formatAmountVe(rate, 2)}" else "No disp.",
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp),
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 17.sp),
                 color = if (isEnabled) {
                     MaterialTheme.colorScheme.onSurface
                 } else {
@@ -541,115 +550,6 @@ private fun RateCard(
                             contentDescription = "Copiar $title",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun EuroRateCard(
-    rateBcv: Double?,
-    rateParalelo: Double?,
-    updatedAt: String?,
-    isSelected: Boolean,
-    onSelect: () -> Unit,
-    onCopy: () -> Unit
-) {
-    val isEnabled = rateBcv != null && rateBcv > 0.0
-    val accent = MaterialTheme.colorScheme.tertiary
-    val border = if (isSelected) {
-        BorderStroke(2.dp, accent)
-    } else {
-        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    }
-
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .clickable(enabled = isEnabled, onClick = onSelect),
-        shape = RoundedCornerShape(18.dp),
-        border = border,
-        colors = CardDefaults.cardColors(
-            containerColor = if (isSelected) {
-                accent.copy(alpha = 0.07f)
-            } else {
-                MaterialTheme.colorScheme.surface
-            }
-        )
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "Euro BCV",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = MaterialTheme.colorScheme.tertiaryContainer
-                    ) {
-                        Text(
-                            text = "Oficial €",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onTertiaryContainer,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
-                        )
-                    }
-                }
-
-                val detailText = buildString {
-                    if (rateParalelo != null && rateParalelo > 0.0) {
-                        append("Paralelo: Bs. ${CurrencyCalculator.formatAmountVe(rateParalelo, 2)}")
-                    } else if (!updatedAt.isNullOrBlank()) {
-                        append(updatedAt)
-                    } else {
-                        append("Banco Central de Venezuela")
-                    }
-                }
-                Text(
-                    text = detailText,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text(
-                    text = if (isEnabled) "Bs. ${CurrencyCalculator.formatAmountVe(rateBcv, 2)}" else "No disp.",
-                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                if (isEnabled) {
-                    IconButton(
-                        onClick = onCopy,
-                        modifier = Modifier.size(32.dp)
-                    ) {
-                        Icon(
-                            imageVector = AppIcons.Copy,
-                            contentDescription = "Copiar Euro BCV",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(17.dp)
                         )
                     }
                 }
