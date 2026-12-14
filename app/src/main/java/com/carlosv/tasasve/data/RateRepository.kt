@@ -108,6 +108,6 @@ class RateRepository(context: Context) {
         const val URL_DOLAR_API_DOLARES = "https://ve.dolarapi.com/v1/dolares/oficial/ultimo"
         const val URL_DOLAR_API_EUROS = "https://ve.dolarapi.com/v1/euros/oficial/ultimo"
         const val URL_OPEN_ER_USD = "https://open.er-api.com/v6/latest/USD"
-        const val URL_OPEN_ER_EUR = "https://open.er-api.com/v6/latest/EUR"
+        const val URL_OPEN_USDT = "https://ve.dolarapi.com/v1/dolares/paralelo
     }
 }
