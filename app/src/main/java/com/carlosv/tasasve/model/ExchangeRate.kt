@@ -18,7 +18,7 @@ enum class RateType(
         title = "Dólar Paralelo",
         chipLabel = "$ USDT",
         badge = "Mercado",
-        currencyCode = "USD",
+        currencyCode = "USDT",
         symbol = "$"
     ),
     EUR_BCV(
