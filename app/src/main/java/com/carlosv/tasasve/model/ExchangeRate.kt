@@ -9,21 +9,21 @@ enum class RateType(
 ) {
     USD_BCV(
         title = "Dólar BCV",
-        chipLabel = "BCV $",
+        chipLabel = "$ BCV",
         badge = "Oficial",
         currencyCode = "USD",
         symbol = "$"
     ),
     USD_PARALELO(
         title = "Dólar Paralelo",
-        chipLabel = "Paralelo $",
+        chipLabel = "$ USDT",
         badge = "Mercado",
         currencyCode = "USD",
         symbol = "$"
     ),
     EUR_BCV(
         title = "Euro BCV",
-        chipLabel = "Euro €",
+        chipLabel = "€ Euro",
         badge = "Oficial",
         currencyCode = "EUR",
         symbol = "€"
