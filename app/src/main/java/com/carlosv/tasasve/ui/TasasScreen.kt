@@ -867,7 +867,7 @@ private fun ComparisonCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${type.symbol}$formattedForeign ${type.title}",
+                            text = "${type.symbol} $formattedForeign ${type.title}",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = if (type == selectedType) FontWeight.Bold else FontWeight.Normal,
                             color = MaterialTheme.colorScheme.onSurface
