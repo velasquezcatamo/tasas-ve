@@ -105,8 +105,8 @@ class RateRepository(context: Context) {
         const val PREFS_NAME = "tasas_ve_prefs"
         const val KEY_LAST_SNAPSHOT = "last_snapshot_json"
         const val TIMEOUT_MS = 10_000
-        const val URL_DOLAR_API_DOLARES = "https://ve.dolarapi.com/v1/dolares/oficial/ultimo"
-        const val URL_DOLAR_API_EUROS = "https://ve.dolarapi.com/v1/euros/oficial/ultimo"
+        const val URL_DOLAR_API_DOLARES = "https://ve.dolarapi.com/v1/dolares"
+        const val URL_DOLAR_API_EUROS = "https://ve.dolarapi.com/v1/euros"
         const val URL_OPEN_ER_USD = "https://open.er-api.com/v6/latest/USD"
         const val URL_OPEN_ER_EUR = "https://open.er-api.com/v6/latest/EUR"
     }

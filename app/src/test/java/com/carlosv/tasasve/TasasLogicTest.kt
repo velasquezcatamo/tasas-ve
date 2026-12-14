@@ -1,5 +1,6 @@
 package com.carlosv.tasasve
 
+import com.carlosv.tasasve.data.ExchangeRateParser
 import com.carlosv.tasasve.domain.CurrencyCalculator
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -37,5 +38,21 @@ class TasasLogicTest {
 
         val formattedDouble = CurrencyCalculator.formatAmountVe(939.3233, 2)
         assertEquals("939,32", formattedDouble)
+    }
+
+    @Test
+    fun testDolarApiParserReadsParallelUsdtRate() {
+        val snapshot = ExchangeRateParser.parseDolarApiSnapshots(
+            dolaresJson = """[
+                {"fuente":"oficial","promedio":36.5,"fechaActualizacion":"2026-12-14T12:00:00.000Z"},
+                {"fuente":"paralelo","promedio":48.2,"fechaActualizacion":"2026-12-14T12:05:00.000Z"}
+            ]""",
+            eurosJson = """[
+                {"fuente":"oficial","promedio":42.0,"fechaActualizacion":"2026-12-14T12:00:00.000Z"}
+            ]"""
+        )
+
+        assertEquals(48.2, snapshot.usdParalelo!!, 0.0)
+        assertEquals("2026-12-14T12:05:00.000Z", snapshot.paraleloUpdatedAt)
     }
 }
