@@ -197,8 +197,8 @@ fun TasasScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight(),
-                            title = "Dólar Paralelo",
-                            badgeText = spreadBadge,
+                            title = "USDT",
+                            badgeText = "Mercado",
                             badgeContainer = MaterialTheme.colorScheme.primaryContainer,
                             badgeContent = MaterialTheme.colorScheme.onPrimaryContainer,
                             accentColor = MaterialTheme.colorScheme.primary,
@@ -211,7 +211,7 @@ fun TasasScreen(
                                 val raw = snapshot.usdParalelo?.let {
                                     CurrencyCalculator.formatAmountVe(it, 2)
                                 }
-                                if (raw != null) copyWithToast("Dólar Paralelo", raw)
+                                if (raw != null) copyWithToast("UDST Mercado", raw)
                             }
                         )
 
@@ -267,7 +267,7 @@ fun TasasScreen(
                     }
 
                     Text(
-                        text = "Fuente: ${snapshot.sourceName} · Toca una tarjeta para calcular con esa tasa",
+                        text = "Fuente: ${snapshot.sourceName} \nBy CarlosVC",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
@@ -431,7 +431,7 @@ private fun LoadingPlaceholderCard() {
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
-                    text = "Consultando Dólar BCV, Paralelo y Euro",
+                    text = "Consultando Dólar BCV, USDT y Euro",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
