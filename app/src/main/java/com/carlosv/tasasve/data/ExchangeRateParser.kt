@@ -168,7 +168,7 @@ object ExchangeRateParser {
         if (isoTimestamp.isNullOrBlank()) return null
         val parsed = parseIsoDate(isoTimestamp) ?: return null
         val caracasTz = TimeZone.getTimeZone("America/Caracas")
-        val outFormat = SimpleDateFormat("dd/MM/yyyy · HH:mm", Locale("es", "VE")).apply {
+        val outFormat = SimpleDateFormat("dd/MM/yy · HH:mm", Locale("es", "VE")).apply {
             timeZone = caracasTz
         }
         return outFormat.format(parsed)
