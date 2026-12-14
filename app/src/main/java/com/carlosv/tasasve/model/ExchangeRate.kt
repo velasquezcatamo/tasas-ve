@@ -15,8 +15,8 @@ enum class RateType(
         symbol = "$"
     ),
     USD_PARALELO(
-        title = "Dólar Paralelo",
-        chipLabel = "Paralelo $",
+        title = "Dólar USDT",
+        chipLabel = "USDT $",
         badge = "Mercado",
         currencyCode = "USD",
         symbol = "$"
