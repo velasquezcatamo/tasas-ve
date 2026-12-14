@@ -12,23 +12,19 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-val EmeraldPrimaryLight = Color(0xFF0B6E52)
-val EmeraldPrimaryDark = Color(0xFF34D399)
-val NavyBcvLight = Color(0xFF1D4E89)
-val NavyBcvDark = Color(0xFF60A5FA)
-val EuroIndigoLight = Color(0xFF4338CA)
-val EuroIndigoDark = Color(0xFF818CF8)
+val colorPrimaryLight = Color(0xFF0B6E52)
+val colorPrimaryDark = Color(0xFF60A5FA)
 
 private val LightColors = lightColorScheme(
-    primary = EmeraldPrimaryLight,
+    primary = colorPrimaryLight,
     onPrimary = Color.White,
     primaryContainer = Color(0xFFD1FAE5),
     onPrimaryContainer = Color(0xFF064E3B),
-    secondary = NavyBcvLight,
+    secondary = colorPrimaryLight,
     onSecondary = Color.White,
     secondaryContainer = Color(0xFFDBEAFE),
     onSecondaryContainer = Color(0xFF1E3A5F),
-    tertiary = EuroIndigoLight,
+    tertiary = colorPrimaryLight,
     onTertiary = Color.White,
     tertiaryContainer = Color(0xFFE0E7FF),
     onTertiaryContainer = Color(0xFF312E81),
@@ -46,15 +42,15 @@ private val LightColors = lightColorScheme(
 )
 
 private val DarkColors = darkColorScheme(
-    primary = EmeraldPrimaryDark,
+    primary = colorPrimaryDark,
     onPrimary = Color(0xFF022C22),
     primaryContainer = Color(0xFF064E3B),
     onPrimaryContainer = Color(0xFFA7F3D0),
-    secondary = NavyBcvDark,
+    secondary = colorPrimaryDark,
     onSecondary = Color(0xFF0B1F3A),
     secondaryContainer = Color(0xFF1E3A5F),
     onSecondaryContainer = Color(0xFFDBEAFE),
-    tertiary = EuroIndigoDark,
+    tertiary = colorPrimaryDark,
     onTertiary = Color(0xFF1E1B4B),
     tertiaryContainer = Color(0xFF312E81),
     onTertiaryContainer = Color(0xFFE0E7FF),
